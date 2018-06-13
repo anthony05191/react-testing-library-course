@@ -1,16 +1,11 @@
 import 'jest-dom/extend-expect'
 import React from 'react'
-import {render} from 'react-testing-library'
+import ReactDOM from 'react-dom'
+import {FavoriteNumber} from '../favorite-number'
 
-function Greet({greeting, subject}) {
-  return (
-    <div>
-      {greeting} {subject}
-    </div>
-  )
-}
-
-test('greet renders a greeting', () => {
-  const {container} = render(<Greet greeting="Hello" subject="World" />)
-  expect(container.firstChild).toHaveTextContent('Hello World')
+test('renders a number input with a label "Favorite Number"', () => {
+  const div = document.createElement('div')
+  ReactDOM.render(<FavoriteNumber />, div)
+  expect(div.querySelector('input')).toHaveAttribute('type', 'number')
+  expect(div.querySelector('label')).toHaveTextContent('Favorite Number')
 })
